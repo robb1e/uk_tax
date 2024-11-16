@@ -193,7 +193,7 @@ end
 if __FILE__ == $0
   revenue = 16000000
   options = []
-  0.times do
+  10000.times do
     pension = rand(0..6000000)
     salary = rand(1257000..20000000)
     dividend = rand(1800000..20000000)

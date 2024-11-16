@@ -2,6 +2,7 @@ require './personal_allowance'
 require './basic_tax_calculation'
 require './higher_tax_calculation'
 require './additional_tax_calculation'
+require './dividend_tax_calculator'
 require './employee_national_insurance_calculation'
 require './employee_national_insurance_upper_earnings_limit_calculation'
 
@@ -25,9 +26,10 @@ class IncomeCalculator
     @additional = AdditionalTaxCalculation.new(salary).calculate.tax
     @nic = EmployeeNationalInsuranceCalculation.new(salary).calculate.tax
     @nic_uel = EmployeeNationalInsuranceUpperEarningsLimitCalculation.new(salary).calculate.tax
+    
     @total_nic = @nic + @nic_uel
-    @dividend_tax = dividends_tax(dividend, salary)
-    @income_tax = basic + higher + additional + dividend_tax
+    @dividend_tax = DividendTaxCalculation.new(@salary, @dividend).calculate.tax
+    @income_tax = @basic + @higher + @additional + @dividend_tax
     @total_tax = @income_tax + @total_nic
     @gross_income = @salary + @dividend
     @net_income = @gross_income - @total_tax

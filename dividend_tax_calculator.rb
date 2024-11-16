@@ -39,6 +39,10 @@ class DividendTaxCalculation
     return self
   end
 
+  def tax
+    @tax_basic + @tax_higher + @tax_additional
+  end
+
   private
 
   def calculate_remaining_personal_allowance
@@ -83,62 +87,6 @@ class DividendTaxCalculation
     else
       @taxable_additional = @dividend - @dividend_allowance
       @tax_additional = @taxable_additional * @rate_additional
-    end
-  end
-end
-
-
-
-
-
-class OldDividendTaxCalculation
-  attr_reader :salary, :dividend, :allowance, :tax, :threshold, :taxable_income, :floor
-
-  def initialize salary, dividend,dividend_allowance, rate, floor, threshold
-    @salary = salary
-    @dividend = dividend
-    @dividend_allowance =dividend_allowance
-    @threshold = threshold
-    @rate = rate
-    @floor = floor
-  end  
-
-  def calculate 
-    if taxable < 0 || @dividend <= @dividend_allowance
-      @taxable_income = 0
-      @tax = 0
-    else
-      @taxable_income = taxable
-      @tax = @taxable_income * @rate
-    end
-
-    return self
-  end
-
-  def taxable
-    raise NotImplementedError.new
-  end
-end
-
-class OldBasicDividendTaxCalculation < OldDividendTaxCalculation
-
-  def initialize salary, dividend,dividend_allowance = 50000, rate = 0.0875, floor = 0, threshold = 5027000  
-    super salary, dividend,dividend_allowance, rate, floor, threshold
-  end
-  
-end
-
-class OldHigherDividendTaxCalculation < OldDividendTaxCalculation
-  def initialize salary, dividend,dividend_allowance = 0, rate = 0.3375, floor = 5027000, threshold = 12514000
-    super salary, dividend,dividend_allowance, rate, floor, threshold
-  end
-
-  def taxable
-    income = @salary + @dividend
-    if income > @floor && @dividend > @dividend_allowance
-      @salary + @dividend - @floor
-    else
-      0
     end
   end
 end
