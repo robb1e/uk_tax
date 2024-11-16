@@ -59,12 +59,15 @@ class DividendTaxCalculation
   end
 
   def calculate_higher
-    if @salary < @additional_threshold
-      @taxable_higher = @salary + @dividend - @higher_threshold
-      @tax_higher = @taxable_higher * @rate_higher
-    else
+    if @salary >= @additional_threshold || (@salary + @dividend) <= @higher_threshold
       @taxable_higher = 0
       @tax_higher = 0
+    else
+      lower_limit = [@higher_threshold, @salary].max
+      upper_limit = [@additional_threshold, @salary + @dividend].min
+
+      @taxable_higher = upper_limit - lower_limit
+      @tax_higher = @taxable_higher * @rate_higher
     end
   end
 end

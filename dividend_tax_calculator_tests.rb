@@ -36,7 +36,7 @@ RSpec.describe 'dividend tax calculations' do
     it 'calcuates zero rate' do 
       calculation = DividendTaxCalculation.new(10000000, 50000).calculate
       expect(calculation.taxable_basic).to eq(0)
-      expect(calculation.tax_basic).to eq(0)    
+      expect(calculation.tax_basic).to eq(0) 
     end
 
     it 'calculates mid rate' do
@@ -66,6 +66,14 @@ RSpec.describe 'dividend tax calculations' do
       expect(calculation.tax_higher).to eq(0)    
     end
 
+    it 'calculates zero rate with basic tax' do
+      calculation = DividendTaxCalculation.new(1257000, 2000000).calculate
+      expect(calculation.taxable_basic).to eq(1950000)
+      expect(calculation.tax_basic).to eq(170625)
+      expect(calculation.taxable_higher).to eq(0)
+      expect(calculation.tax_higher).to eq(0)
+    end
+
     it 'calculates mid rate for higher rate for all dividends' do
       calculation = DividendTaxCalculation.new(1257000, 5796800).calculate
       expect(calculation.taxable_higher).to eq(2026800)
@@ -74,8 +82,8 @@ RSpec.describe 'dividend tax calculations' do
 
     it 'calculates max rate for higher for all dividends' do
       calculation = DividendTaxCalculation.new(1257000, 20000000).calculate
-      expect(calculation.taxable_higher).to eq(2026800)
-      expect(calculation.tax_higher).to eq(684045)    
+      expect(calculation.taxable_higher).to eq(7487000)
+      expect(calculation.tax_higher).to eq(2526862.5)    
     end
 
     it 'calculates zero rate when salary is over additional threshold' do
@@ -83,6 +91,10 @@ RSpec.describe 'dividend tax calculations' do
       expect(calculation.taxable_higher).to eq(0)
       expect(calculation.tax_higher).to eq(0)    
     end
+  end
+
+  context 'calculates additional dividend tax' do
+    
   end
 
 end
