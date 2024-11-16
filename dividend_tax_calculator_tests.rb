@@ -94,7 +94,29 @@ RSpec.describe 'dividend tax calculations' do
   end
 
   context 'calculates additional dividend tax' do
-    
+    it 'calcuates zero rate when income is below threshold' do 
+      calculation = DividendTaxCalculation.new(1000000, 50000).calculate
+      expect(calculation.taxable_additional).to eq(0)
+      expect(calculation.tax_additional).to eq(0)    
+    end
+
+    it 'calcuates zero rate when income is below additional threshold' do 
+      calculation = DividendTaxCalculation.new(0, 12000000).calculate
+      expect(calculation.taxable_additional).to eq(0)
+      expect(calculation.tax_additional).to eq(0)    
+    end
+
+    it 'calculates additional rate for all dividends' do
+      calculation = DividendTaxCalculation.new(0, 20000000).calculate
+      expect(calculation.taxable_additional).to eq(7486000)
+      expect(calculation.tax_additional).to eq(2945741)
+    end
+
+    it 'calculates additional rate for all dividends, salary in additional band' do
+      calculation = DividendTaxCalculation.new(15000000, 1050000).calculate
+      expect(calculation.taxable_additional).to eq(1000000)
+      expect(calculation.tax_additional).to eq(393500)
+    end
   end
 
 end

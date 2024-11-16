@@ -33,6 +33,7 @@ class DividendTaxCalculation
     else
       calculate_basic
       calculate_higher
+      calculate_additional
     end
 
     return self
@@ -68,6 +69,20 @@ class DividendTaxCalculation
 
       @taxable_higher = upper_limit - lower_limit
       @tax_higher = @taxable_higher * @rate_higher
+    end
+  end
+
+  def calculate_additional
+    income = @salary + @dividend
+    if income <= @additional_threshold
+      @taxable_additional = 0
+      @tax_additional = 0
+    elsif @salary <= @additional_threshold
+      @taxable_additional = income - @additional_threshold
+      @tax_additional = @taxable_additional * @rate_additional
+    else
+      @taxable_additional = @dividend - @dividend_allowance
+      @tax_additional = @taxable_additional * @rate_additional
     end
   end
 end
