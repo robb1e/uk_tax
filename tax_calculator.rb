@@ -86,7 +86,6 @@ def summary pension, revenue, salary, dividends
   total_tax = income_calculator.total_tax + corp_tax
 
   percentage = (total_tax / income_calculator.total_income) * 100
-  total_takehome = income_calculator.total_income - total_tax 
   balance = balance(revenue, income_calculator.total_income, pension, total_tax)
   gross_income = salary + dividends
 
@@ -107,10 +106,11 @@ def summary pension, revenue, salary, dividends
     dividend_tax: income_calculator.dividend_tax,
     total_income: income_calculator.total_income,
     total_income_tax: income_calculator.income_tax,
+    net_income: income_calculator.net_income,
     total_tax: total_tax,
     percentage: percentage,
-    balance: balance,
-    total_takehome: total_takehome }
+    income_tax_percentage: income_calculator.tax_percentage,
+    balance: balance }
 end
 
 def print_long summary
@@ -125,23 +125,24 @@ def print_long summary
   puts "Additional:                   #{number_to_currency summary[:additional]}"
   puts "Dividend tax:                 #{number_to_currency summary[:dividend_tax]}"
   puts "National Insurance:           #{number_to_currency summary[:nic]}"
+  puts "Net income:                   #{number_to_currency summary[:net_income]}"
   puts "COMPANY *********************************"
   puts "Revenue:                      #{number_to_currency summary[:revenue]}"                  
   puts "Profit:                       #{number_to_currency summary[:profit]}"                  
   puts "Employers NI:                 #{number_to_currency summary[:enic]}"
   puts "SUMMARY *********************************"
-  puts "Total income tax:             #{number_to_currency summary[:total_income_tax]}"
+  puts "Income tax:                   #{number_to_currency summary[:total_income_tax]}"
   puts "Corporation tax:              #{number_to_currency summary[:corp_tax]}"
+  puts "ENIC tax:                     #{number_to_currency summary[:enic]}"
   puts "Total tax (inc NI):           #{number_to_currency summary[:total_tax]}"
   puts "Percentage tax:               #{summary[:percentage].round(2)}%"
   puts "Balance:                      #{number_to_currency summary[:balance]}"
-  puts "Total take home:              #{number_to_currency summary[:total_takehome]}"
 end
 
 def print_short summary
   puts "******************"
   puts "salary #{number_to_currency summary[:salary]}, dividends #{number_to_currency summary[:dividends]}, revenue: #{number_to_currency summary[:revenue]}, profit: #{number_to_currency summary[:profit]} balance: #{number_to_currency summary[:balance]}"
-  puts "takehome: #{number_to_currency summary[:total_takehome]}, percentage tax: #{summary[:percentage].round(2)}%"
+  puts "percentage tax: #{summary[:percentage].round(2)}%"
 end
 
 def print_profit summary
@@ -166,12 +167,12 @@ def print_income_tax summary
 end
 
 def print_csv options
-  puts "Salary, Dividends, Gross income, Net income, Pension, Allowance, Basic tax, Higher tax, Additional tax, Dividend tax, Sub-total income tax, National Insurance, Total income tax, Revenue, Profit, Balance, Employers NIC, Corporation tax, Percentage tax"
+  puts "Salary, Dividends, Gross income, Net income, Pension, Allowance, Basic tax, Higher tax, Additional tax, Dividend tax, Sub-total income tax, National Insurance, Total income tax, Revenue, Profit, Balance, Employers NIC, Corporation tax, Income tax percentage, Percentage tax"
   options.each do |summary|
     puts "#{summary[:salary]/100}," +
       "#{summary[:dividends]/100}, " +
       "#{summary[:gross_income]/100}, " +
-      "#{summary[:total_takehome]/100}, " +
+      "#{summary[:net_income]/100}, " +
       "#{summary[:pension]/100}, " +
       "#{summary[:allowance]/100}, " +
       "#{summary[:basic]/100}, " +
@@ -186,6 +187,7 @@ def print_csv options
       "#{summary[:balance]/100}, " + 
       "#{summary[:enic]/100}, " + 
       "#{summary[:corp_tax]/100}, " + 
+      "#{summary[:income_tax_percentage].round(2)}%," +
       "#{summary[:percentage].round(2)}%"
   end
 end
@@ -193,7 +195,7 @@ end
 if __FILE__ == $0
   revenue = 16000000
   options = []
-  10000.times do
+  100000.times do
     pension = rand(0..6000000)
     salary = rand(1257000..20000000)
     dividend = rand(1800000..20000000)
@@ -206,5 +208,6 @@ if __FILE__ == $0
   bradley = summary(5562600, 16000000, 1257000, 5796800)
   options << bradley
 
+  #print_long bradley
   print_csv options
 end
