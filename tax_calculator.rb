@@ -188,7 +188,6 @@ def print_csv options
       "#{summary[:balance]/100}, " + 
       "#{summary[:enic]/100}, " + 
       "#{summary[:corp_tax]/100}, " + 
-      "#{summary[:income_tax_percentage].round(2)}%," +
       "#{summary[:percentage].round(2)}%"
   end
 end
