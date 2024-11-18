@@ -192,6 +192,19 @@ def print_csv options
   end
 end
 
+def print_csv_salary calculations
+  puts "Salary, Dividends, Gross Income, Net Income, Income tax (including NIC), Monthly Net Income, Tax %"
+  calculations.each do |income_calculator|
+    puts "#{income_calculator.salary/100}," +
+      "#{income_calculator.dividend/100}, " +
+      "#{income_calculator.gross_income/100}, " +
+      "#{income_calculator.net_income/100}, " +
+      "#{income_calculator.income_tax/100 + income_calculator.nic/100}, " +
+      "#{(income_calculator.net_income/100/12).round(2)}, " +
+      "#{income_calculator.tax_percentage.round(2)}%"
+  end
+end
+
 if __FILE__ == $0
   revenue = 16000000
   options = []
