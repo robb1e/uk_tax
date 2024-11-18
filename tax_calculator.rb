@@ -167,7 +167,7 @@ def print_income_tax summary
 end
 
 def print_csv options
-  puts "Salary, Dividends, Gross income, Net income, Pension, Allowance, Basic tax, Higher tax, Additional tax, Dividend tax, Sub-total income tax, National Insurance, Total income tax, Revenue, Profit, Balance, Employers NIC, Corporation tax, Income tax percentage, Percentage tax"
+  puts "Salary, Dividends, Gross income, Net income, Pension, Allowance, Basic tax, Higher tax, Additional tax, Dividend tax, Sub-total income tax, National Insurance, Total income tax (inc NIC), Income tax %, Revenue, Profit, Balance, Employers NIC, Corporation tax, Percentage tax"
   options.each do |summary|
     puts "#{summary[:salary]/100}," +
       "#{summary[:dividends]/100}, " +
@@ -182,6 +182,7 @@ def print_csv options
       "#{summary[:total_income_tax]/100}, " +
       "#{summary[:nic]/100}, " +
       "#{summary[:total_income_tax]/100 + summary[:nic]/100}, " +
+      "#{summary[:income_tax_percentage].round(2)}%," +
       "#{summary[:revenue]/100}, " + 
       "#{summary[:profit]/100}, " + 
       "#{summary[:balance]/100}, " + 
