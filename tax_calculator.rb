@@ -167,7 +167,7 @@ def print_income_tax summary
 end
 
 def print_csv options
-  puts "Salary, Dividends, Gross income, Net income, Pension, Allowance, Basic tax, Higher tax, Additional tax, Dividend tax, Sub-total income tax, National Insurance, Total income tax (inc NIC), Income tax %, Revenue, Profit, Balance, Employers NIC, Corporation tax, Percentage tax"
+  puts "Salary, Dividends, Gross income, Net income, Pension, Allowance, Basic tax, Higher tax, Additional tax, Dividend tax, Sub-total income tax, National Insurance, Total income tax (inc NIC), Income tax %, Revenue, Profit, Balance, Employers NIC, Corporation tax, Total Corp taxes (inc ENIC), Total taxes"
   options.each do |summary|
     puts "#{summary[:salary]/100}," +
       "#{summary[:dividends]/100}, " +
@@ -188,12 +188,13 @@ def print_csv options
       "#{summary[:balance]/100}, " + 
       "#{summary[:enic]/100}, " + 
       "#{summary[:corp_tax]/100}, " + 
-      "#{summary[:percentage].round(2)}%"
+      "#{summary[:corp_tax]/100 + summary[:enic]/100}, " + 
+      "#{summary[:corp_tax]/100 + summary[:enic]/100 + summary[:total_income_tax]/100 + summary[:nic]/100} "
   end
 end
 
 def print_csv_salary calculations
-  puts "Salary, Dividends, Gross Income, Net Income, Income tax (including NIC), Monthly Net Income, Tax %"
+  puts "Salary, Dividends, Gross Income, Net Income, Income tax (including NIC), Monthly Net Income, Total tax, Tax %, Allowance, Basic tax, Higher tax, Additional tax, Dividend tax, NIC"
   calculations.each do |income_calculator|
     puts "#{income_calculator.salary/100}," +
       "#{income_calculator.dividend/100}, " +
@@ -201,17 +202,24 @@ def print_csv_salary calculations
       "#{income_calculator.net_income/100}, " +
       "#{income_calculator.income_tax/100 + income_calculator.nic/100}, " +
       "#{(income_calculator.net_income/100/12).round(2)}, " +
-      "#{income_calculator.tax_percentage.round(2)}%"
+      "#{(income_calculator.total_tax/100)}, " +
+      "#{income_calculator.tax_percentage.round(2)}%," +
+      "#{(income_calculator.allowance/100)}, " + 
+      "#{(income_calculator.basic/100)}, " + 
+      "#{(income_calculator.higher/100)}, " + 
+      "#{(income_calculator.additional/100)}, " +
+      "#{(income_calculator.dividend_tax/100)}, " + 
+      "#{(income_calculator.total_nic/100)} "
   end
 end
 
 if __FILE__ == $0
-  revenue = 16000000
+  revenue = 30000000
   options = []
   100000.times do
     pension = rand(0..6000000)
-    salary = rand(1257000..20000000)
-    dividend = rand(1800000..20000000)
+    salary = rand(1257000..30000000)
+    dividend = rand(1800000..30000000)
     s = summary(pension, revenue, salary, dividend)
     if s[:balance] > 0 && s[:profit] > 0
       options << s
