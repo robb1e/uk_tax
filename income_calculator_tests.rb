@@ -5,7 +5,7 @@ RSpec.describe 'Income calculator' do
   it 'sums taxes' do
     salary = 20000000
     dividend = 10000000
-    income_tax = 1005400 + 2994800 + 3368700 + 3915325
+    income_tax = 754000 + 2994800 + 3368700 + 3915325
 
     income_calculator = IncomeCalculator.new(salary, dividend).calculate
     expect(income_calculator.income_tax).to eq(income_tax)

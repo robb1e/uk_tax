@@ -22,7 +22,7 @@ class IncomeCalculator
     @total_income = @salary + @dividend
     @allowance = personal_allowance(salary)
     @basic = BasicTaxCalculation.new(salary, allowance).calculate.tax
-    @higher = HigherTaxCalculation.new(salary).calculate.tax
+    @higher = HigherTaxCalculation.new(salary, allowance).calculate.tax
     @additional = AdditionalTaxCalculation.new(salary).calculate.tax
     @nic = EmployeeNationalInsuranceCalculation.new(salary).calculate.tax
     @nic_uel = EmployeeNationalInsuranceUpperEarningsLimitCalculation.new(salary).calculate.tax

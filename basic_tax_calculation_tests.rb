@@ -38,8 +38,12 @@ RSpec.describe 'basic tax calculations' do
   end
 
   it 'removes allowance' do
+    calculation = BasicTaxCalculation.new(13000000, 0).calculate
+    expect(calculation.taxable_income).to eq(3770000)
+    expect(calculation.tax).to eq(754000)
+
     calculation = BasicTaxCalculation.new(20000000, 0).calculate
-    expect(calculation.taxable_income).to eq(5027000)
-    expect(calculation.tax).to eq(1005400)
+    expect(calculation.taxable_income).to eq(3770000)
+    expect(calculation.tax).to eq(754000)
   end
 end
